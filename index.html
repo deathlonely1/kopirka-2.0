@@ -4,45 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Копирка 2.0</title>
-<meta name="theme-color" content="#eef1f7">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233fa9ff'/%3E%3Cstop offset='1' stop-color='%237a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='34' height='34' rx='10.5' fill='url(%23g)'/%3E%3Crect x='12.5' y='8.5' width='13' height='13' rx='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='9' y='13' width='13' height='13' rx='4' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e5e5e5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lgBg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23555555%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23171717%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lgSheet%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.98%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.78%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2234%22%20height%3D%2234%22%20rx%3D%2210.5%22%20fill%3D%22url%28%23lgBg%29%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2234%22%20height%3D%2234%22%20rx%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%2212.5%22%20y%3D%228.5%22%20width%3D%2213%22%20height%3D%2213%22%20rx%3D%224%22%20fill%3D%22none%22%20stroke%3D%22url%28%23lgSheet%29%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2213%22%20height%3D%2213%22%20rx%3D%224%22%20fill%3D%22url%28%23lgSheet%29%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
-  --bg:#eef1f7; --text:#0a0a0f;
-  --text-2:rgba(60,60,67,.62); --text-3:rgba(60,60,67,.36);
-  --card:rgba(255,255,255,.60); --card-border:rgba(255,255,255,.80);
-  --field:rgba(120,120,128,.12); --field-hover:rgba(120,120,128,.18);
+  --bg:#e5e5e5; --text:#171717;
+  --text-2:#515151; --text-3:#696969;
+  --card:rgba(245,245,245,.88); --card-border:rgba(110,110,110,.25);
+  --field:rgba(90,90,90,.12); --field-hover:rgba(90,90,90,.20);
   --dash:rgba(60,60,67,.18);
-  --accent:#0a84ff; --accent2:#5e5ce6; --danger:#ff3b30;
-  --ring:rgba(10,132,255,.22);
+  --accent:#333333; --accent2:#626262; --danger:#777777;
+  --ring:rgba(90,90,90,.30);
   --shadow:0 8px 28px rgba(20,25,60,.09), 0 1px 3px rgba(20,25,60,.05);
   --toast:#1c1c1e;
-  --brand-a:#0a84ff; --brand-b:#5e5ce6;
-  --blob1:#8ab4ff; --blob2:#c9a7ff; --blob3:#8ee7ff; --blob4:#b3d4ff;
+  --brand-a:#333333; --brand-b:#626262;
+  --blob1:#b8b8b8; --blob2:#c9c9c9; --blob3:#f1f1f1; --blob4:#a5a5a5;
   --blob-op:.55;
-  --modal-bg:rgba(255,255,255,.94);
-  --cursor-glow:rgba(120,150,255,.18);
+  --modal-bg:rgba(240,240,240,.98);
+  --cursor-glow:rgba(150,150,150,.16);
   --item-scale:1;
 }
 [data-theme="dark"]{
   color-scheme: dark;
-  --bg:#000000; --text:#ffffff;
+  --bg:#101010; --text:#f2f2f2;
   --text-2:rgba(235,235,245,.62); --text-3:rgba(235,235,245,.32);
   --card:rgba(28,28,32,.62); --card-border:rgba(255,255,255,.09);
   --field:rgba(120,120,128,.24); --field-hover:rgba(120,120,128,.32);
   --dash:rgba(235,235,245,.16);
-  --ring:rgba(10,132,255,.38);
+  --ring:rgba(210,210,210,.32);
   --shadow:0 10px 30px rgba(0,0,0,.55);
   --toast:#2c2c2e;
-  --brand-a:#4fa8ff; --brand-b:#a58bff;
-  --blob1:#0b3f8f; --blob2:#4a1f8f; --blob3:#0a5a6b; --blob4:#0a2f5c;
+  --brand-a:#dedede; --brand-b:#929292;
+  --blob1:#343434; --blob2:#222222; --blob3:#444444; --blob4:#1b1b1b;
   --blob-op:.60;
-  --modal-bg:rgba(24,24,28,.94);
-  --cursor-glow:rgba(120,150,255,.28);
+  --modal-bg:rgba(27,27,27,.98);
+  --cursor-glow:rgba(180,180,180,.20);
 }
 html[data-bgtheme="ocean"]{--blob1:#00b4d8;--blob2:#0077b6;--blob3:#90e0ef;--blob4:#48cae4}
 html[data-bgtheme="ocean"][data-theme="dark"]{--blob1:#003d5c;--blob2:#002855;--blob3:#005a7a;--blob4:#002a3a}
@@ -117,7 +117,7 @@ body.popup-mode .popup-header { display: flex; }
   background: linear-gradient(135deg, var(--accent), var(--accent2));
   color: #fff; font-family: inherit; font-size: 12px; font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(10,132,255,.3);
+  box-shadow: 0 4px 12px rgba(110,110,110,.3);
   transition: transform .15s ease, filter .2s ease;
 }
 .popup-header .popup-return-btn:hover { filter: brightness(1.06); }
@@ -161,28 +161,27 @@ html[data-bgtheme="electric"] .cursor-glow,
 html[data-bgtheme="vortex"] .cursor-glow,
 html[data-bgtheme="stream"] .cursor-glow{display:none}
 
-.intro{
+.intro-manifesto{display:flex;align-items:center;gap:12px;max-width:370px;text-align:left;color:#c9c9c9;font-size:13px;line-height:1.45;animation:introTextIn .8s .8s ease both}
+.intro-manifesto svg{flex:none}
+.intro{color:#f3f3f3;
   position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
-  background:
-    radial-gradient(circle at 22% 18%, var(--blob1), transparent 55%),
-    radial-gradient(circle at 82% 82%, var(--blob2), transparent 55%),
-    var(--bg);
+  background:radial-gradient(ellipse at 30% 20%, #353535, transparent 60%), #101010;
   opacity:1;transition:opacity .55s ease;cursor:pointer;
 }
 .intro.hidden{opacity:0;pointer-events:none}
 .intro-inner{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px;text-align:center}
-.intro-logo{filter:drop-shadow(0 14px 34px rgba(90,110,255,.45));animation:introLogoIn .9s cubic-bezier(.2,.9,.3,1.15) both}
+.intro-logo{filter:drop-shadow(0 14px 34px rgba(100,100,100,.45));animation:introLogoIn .9s cubic-bezier(.2,.9,.3,1.15) both}
 .intro-title{
   font-family:'Unbounded','Manrope',sans-serif;font-weight:600;
   font-size:clamp(26px, 7vw, 38px);letter-spacing:-.02em;
-  background:linear-gradient(120deg,var(--brand-a),var(--brand-b));
+  background:linear-gradient(120deg,#fff,#a9a9a9);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:introTextIn .8s .22s ease both;
 }
-.intro-tag{font-size:14px;font-weight:500;color:var(--text-2);max-width:320px;line-height:1.45;animation:introTextIn .8s .48s ease both}
+.intro-tag{font-size:14px;font-weight:500;color:#bdbdbd;max-width:320px;line-height:1.45;animation:introTextIn .8s .48s ease both}
 .intro-version{
   font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;
-  color:var(--text-3);letter-spacing:.04em;margin-top:4px;
+  color:#aaa;letter-spacing:.04em;margin-top:4px;
   animation:introTextIn .8s .68s ease both;
 }
 @keyframes introLogoIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
@@ -197,7 +196,7 @@ html[data-bgtheme="stream"] .cursor-glow{display:none}
   -webkit-backdrop-filter: blur(8px);
 }
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo{flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(90,110,255,.32));border-radius:11px}
+.logo{flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(100,100,100,.32));border-radius:11px}
 .brand-name{
   font-family:'Unbounded','Manrope',sans-serif;font-weight:600;
   font-size:18px;letter-spacing:-.02em;line-height:1;white-space:nowrap;
@@ -281,7 +280,7 @@ textarea.field{resize:none;min-height:52px;max-height:260px;line-height:1.45;ove
   flex:0 0 52px;width:52px;border:none;border-radius:16px;
   display:grid;place-items:center;cursor:pointer;color:#fff;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
-  box-shadow:0 6px 18px rgba(10,132,255,.35);
+  box-shadow:0 6px 18px rgba(110,110,110,.35);
   transition:transform .15s ease, opacity .2s ease, box-shadow .2s ease;
 }
 .confirm:active{transform:scale(.93)}
@@ -391,9 +390,9 @@ select.field option{background:var(--bg);color:var(--text)}
   transition:background .2s ease, color .2s ease, transform .15s ease;
   margin-right:2px;
 }
-.section-window-btn:hover{background:rgba(10,132,255,.12);color:var(--accent)}
+.section-window-btn:hover{background:rgba(110,110,110,.12);color:var(--accent)}
 .section-window-btn:active{transform:scale(.9)}
-.section-window-btn.active{color:var(--accent);background:rgba(10,132,255,.12)}
+.section-window-btn.active{color:var(--accent);background:rgba(110,110,110,.12)}
 .section-window-btn svg{width:13px;height:13px}
 .section-items{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .section.collapsed .section-items{display:none}
@@ -404,8 +403,8 @@ select.field option{background:var(--bg);color:var(--text)}
 .section-windowed-banner{
   display:flex;align-items:center;gap:8px;
   padding:10px 12px;margin-bottom:4px;
-  background:linear-gradient(135deg, rgba(10,132,255,.10), rgba(94,92,230,.10));
-  border:1px solid rgba(10,132,255,.25);
+  background:linear-gradient(135deg, rgba(110,110,110,.10), rgba(110,110,110,.10));
+  border:1px solid rgba(110,110,110,.25);
   border-radius:12px;
   font-size:12px;font-weight:600;
   color:var(--text-2);line-height:1.35;
@@ -453,7 +452,7 @@ select.field option{background:var(--bg);color:var(--text)}
 }
 .item-pin:hover{background:var(--field);color:var(--text)}
 .item-del:hover{background:rgba(255,59,48,.12);color:var(--danger)}
-.item-edit:hover{background:rgba(10,132,255,.12);color:var(--accent)}
+.item-edit:hover{background:rgba(110,110,110,.12);color:var(--accent)}
 .item-move:hover:not(:disabled){background:var(--field);color:var(--text)}
 .item-move:disabled{opacity:.25;cursor:default}
 .item-pin:active,.item-del:active,.item-edit:active,.item-move:active:not(:disabled){transform:scale(.85)}
@@ -548,7 +547,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
 .fab-note{
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#fff;border-color:transparent;
-  box-shadow:0 8px 24px rgba(10,132,255,.35);
+  box-shadow:0 8px 24px rgba(110,110,110,.35);
 }
 .fab-note:hover{filter:brightness(1.06)}
 .fab-emoji{font-size:16px;line-height:1}
@@ -580,7 +579,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
   padding:11px 22px;border:none;border-radius:14px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#fff;font-family:inherit;font-size:14px;font-weight:700;
-  cursor:pointer;box-shadow:0 6px 18px rgba(10,132,255,.35);
+  cursor:pointer;box-shadow:0 6px 18px rgba(110,110,110,.35);
   transition:transform .15s ease, filter .2s ease;
 }
 .btn-primary:active{transform:scale(.95)}
@@ -644,7 +643,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
 }
 .theme-card:hover:not(.active):not(:disabled){background:var(--field-hover)}
 .theme-card:active:not(:disabled){transform:scale(.98)}
-.theme-card.active{border-color:var(--accent);background:rgba(10,132,255,.08);cursor:default}
+.theme-card.active{border-color:var(--accent);background:rgba(110,110,110,.08);cursor:default}
 .theme-card:disabled:not(.active){opacity:.6;cursor:default}
 .theme-preview{
   flex:0 0 44px;width:44px;height:44px;border-radius:10px;
@@ -685,7 +684,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
   gap:6px;width:100%;padding:22px 0;border:none;border-radius:20px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#fff;font-family:inherit;cursor:pointer;
-  box-shadow:0 10px 30px rgba(10,132,255,.35);
+  box-shadow:0 10px 30px rgba(110,110,110,.35);
   transition:transform .1s ease;overflow:hidden;
   user-select:none;-webkit-user-select:none;touch-action:manipulation;
 }
@@ -740,7 +739,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
   width:100%;padding:11px 16px;border:none;border-radius:14px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#fff;font-family:inherit;font-size:13px;font-weight:700;
-  cursor:pointer;box-shadow:0 6px 18px rgba(10,132,255,.35);
+  cursor:pointer;box-shadow:0 6px 18px rgba(110,110,110,.35);
   transition:transform .15s ease, filter .2s ease;
   display:flex;align-items:center;justify-content:center;gap:8px;
 }
@@ -800,6 +799,10 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important}
 }
+ .new-year-modal{background:#202020;color:#f2f2f2;border-color:#555;max-width:460px}
+.new-year-modal p{color:#d1d1d1;line-height:1.55;font-size:15px}
+.new-year-kicker{font-size:11px;letter-spacing:.15em;color:#aaa;margin-bottom:16px;font-weight:700}
+.new-year-modal .btn-primary{background:#e5e5e5;color:#171717}
 </style>
 </head>
 <body class="intro-open">
@@ -807,7 +810,7 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3fa9ff"/><stop offset="1" stop-color="#7a5cff"/>
+      <stop offset="0" stop-color="#555555"/><stop offset="1" stop-color="#171717"/>
     </linearGradient>
     <linearGradient id="lgSheet" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".98"/>
@@ -825,8 +828,16 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       <rect x="9" y="13" width="13" height="13" rx="4" fill="url(#lgSheet)"/>
     </svg>
     <div class="intro-title">Копирка 2.0</div>
-    <div class="intro-tag">Работать с буфер-обмена проще чем ты думаешь</div>
-    <div class="intro-version">version beta-1.6.26</div>
+    <div class="intro-tag">Не дай им заработать на себе, сэкономь свое время и заработай на них</div>
+    <div class="intro-version">version beta-1.7.27</div>
+    <div class="intro-manifesto">
+      <svg width="48" height="52" viewBox="0 0 48 52" role="img" aria-label="Стилизованный знак Яндекса с трещиной от молота">
+        <circle cx="24" cy="30" r="18" fill="#777" stroke="#aaa" stroke-width="1"/>
+        <text x="24" y="41" font-family="Arial,sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="#fff">Я</text>
+        <path d="M24 13l-4 9 6 3-5 8 8-5-3-7 5-6 M20 22l-7 2 M26 25l9 3" fill="none" stroke="#191919" stroke-width="2.3" stroke-linejoin="round"/>
+        <g transform="rotate(24 27 9)"><rect x="25" y="4" width="4" height="15" rx="1" fill="#aaa"/><path d="M17 2h20v7H17z" fill="#ddd" stroke="#555"/></g>
+      </svg>
+    </div>
   </div>
 </div>
 
@@ -939,6 +950,16 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 </div>
 
 <!-- INFO -->
+<div class="modal-backdrop" id="newYearModal" role="dialog" aria-modal="true" aria-labelledby="newYearTitle">
+  <div class="modal new-year-modal">
+    <div class="new-year-kicker">✦ &nbsp; КОПИРКА 2.0 / 2027</div>
+    <h3 id="newYearTitle">С наступающим Новым 2027 годом!</h3>
+    <p>Пусть новый год принесёт больше свободы, сил и времени на то, что действительно важно. Желаю смелости воплощать идеи, создавать своё и не останавливаться на достигнутом.</p>
+    <p>Не отдавай своё время и деньги просто так. Противостоять жадности корпораций можно осознанным выбором, независимыми инструментами и поддержкой тех, кто делает полезные вещи для людей.</p>
+    <p><strong>Экономь время. Думай самостоятельно. Создавай своё.</strong></p>
+    <div class="modal-actions"><button class="btn-primary" type="button" id="newYearClose">Вперёд в 2027!</button></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="infoModal">
   <div class="modal">
     <h3>Как это работает</h3>
@@ -1077,19 +1098,25 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 (function () {
   'use strict';
 
+  /* ===================================================================
+     ВАЖНО: КЛЮЧИ localStorage НЕ МЕНЯТЬ!
+     Иначе у пользователей слетят сохранённые категории, кнопки, заметки,
+     позиции, масштаб и прогресс игры. Ключи и форматы данных стабильны
+     с версии beta-1.6.26 и должны оставаться такими же.
+     =================================================================== */
   var _params = new URLSearchParams(window.location.search);
   var POPUP_KEY = _params.get('windowed');
   var IS_POPUP = !!POPUP_KEY;
 
-  var ITEMS_KEY = 'kopirka2.items';
-  var CATS_KEY  = 'kopirka2.categories';
-  var NOTES_KEY = 'kopirka2.notes';
-  var GAME_KEY  = 'kopirka2.game';
-  var THEME_KEY = 'kopirka2.theme';
-  var COMPOSER_KEY = 'kopirka2.composerCollapsed';
-  var LAYOUT_KEY = 'kopirka2.layout.v4';
-  var SCALE_KEY = 'kopirka2.scale';
-  var WINDOWED_KEY = 'kopirka2.windowed';
+  var ITEMS_KEY = 'kopirka2.items';             // [{id, name, text, pinned, categoryId}]
+  var CATS_KEY  = 'kopirka2.categories';        // [{id, name}]
+  var NOTES_KEY = 'kopirka2.notes';             // [{id, text, createdAt, x, y, z}]
+  var GAME_KEY  = 'kopirka2.game';              // {score, totalClicks, upgrades, purchasedThemes, activeTheme}
+  var THEME_KEY = 'kopirka2.theme';             // 'light' | 'dark'
+  var COMPOSER_KEY = 'kopirka2.composerCollapsed'; // '0' | '1'
+  var LAYOUT_KEY = 'kopirka2.layout.v4';        // {key: {x, y, z, collapsed}}
+  var SCALE_KEY = 'kopirka2.scale';             // число 0.7..1.4
+  var WINDOWED_KEY = 'kopirka2.windowed';       // {key: timestamp}
 
   var workspace     = document.getElementById('workspace');
   var textEl        = document.getElementById('textInput');
@@ -1293,7 +1320,7 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
   var onThemeChange = null;
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute('data-theme', theme);
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#eef1f7');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#e5e5e5');
     if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch(e) {} }
   }
   var savedTheme = null;
@@ -1318,7 +1345,13 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     if (introEl.classList.contains('hidden')) return;
     introEl.classList.add('hidden');
     document.body.classList.remove('intro-open');
-    setTimeout(function() { introEl.style.display = 'none'; }, 600);
+    setTimeout(function() {
+      introEl.style.display = 'none';
+      if (!IS_POPUP) {
+        var ny = document.getElementById('newYearModal');
+        if (ny) { openModal(ny); document.getElementById('newYearClose').focus(); }
+      }
+    }, 600);
     setTimeout(function(){ render(); updateWorkspaceHeight(); }, 400);
   }
   if (introEl) introEl.addEventListener('click', closeIntro);
@@ -1453,7 +1486,7 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     return {
       vw: window.innerWidth,
       minX: 8, maxX: window.innerWidth - 8,
-      minY: 0 // без ограничения снизу
+      minY: 0
     };
   }
   function clampPos(x, y, elW) {
@@ -1464,7 +1497,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     return { x: Math.round(nx), y: Math.round(ny) };
   }
 
-  /* Обновление высоты workspace — для прокрутки страницы */
   var wsHeightRaf = null;
   function updateWorkspaceHeight() {
     if (IS_POPUP) return;
@@ -1598,7 +1630,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     main.appendChild(textSpan);
     main.addEventListener('click', function(e) { e.stopPropagation(); copyText(item.text, row); });
 
-    // Determine position among siblings
     var siblings = items.filter(function(i){
       return i.pinned === item.pinned && i.categoryId === item.categoryId;
     });
@@ -1606,7 +1637,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     var canUp = idx > 0;
     var canDown = idx >= 0 && idx < siblings.length - 1;
 
-    // Move up
     var moveUp = document.createElement('button');
     moveUp.type = 'button';
     moveUp.className = 'item-move';
@@ -1619,7 +1649,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       moveItem(item.id, -1);
     });
 
-    // Move down
     var moveDown = document.createElement('button');
     moveDown.type = 'button';
     moveDown.className = 'item-move';
@@ -1632,7 +1661,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       moveItem(item.id, 1);
     });
 
-    // Edit
     var editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'item-edit';
@@ -1644,7 +1672,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       openEditItem(item.id);
     });
 
-    // Pin
     var pin = document.createElement('button');
     pin.type = 'button';
     pin.className = 'item-pin' + (item.pinned ? ' active' : '');
@@ -1660,7 +1687,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       showToast(item.pinned ? 'Закреплено' : 'Откреплено');
     });
 
-    // Delete
     var del = document.createElement('button');
     del.type = 'button';
     del.className = 'item-del';
@@ -1717,7 +1743,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
       function onMove(ev) {
         if (ev.pointerId !== pointerId) return;
 
-        // Auto-scroll when near viewport edges
         var edge = 80;
         if (ev.clientY > window.innerHeight - edge) {
           window.scrollBy(0, 14);
@@ -1742,7 +1767,6 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
         state.x = p.x;
         state.y = p.y;
 
-        // Растягиваем workspace по необходимости
         var needed = p.y + elH + 120;
         if (parseFloat(workspace.style.minHeight || 0) < needed) {
           workspace.style.minHeight = needed + 'px';
@@ -2288,13 +2312,17 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     modal.classList.remove('open');
     if (!document.querySelector('.modal-backdrop.open')) document.body.classList.remove('modal-open');
   }
-  [infoModal, settingsModal, themesModal, gameModal, editItemModal].forEach(function(modal){
+  var newYearModal = document.getElementById('newYearModal');
+  var newYearClose = document.getElementById('newYearClose');
+  if (newYearClose) newYearClose.addEventListener('click', function(){ closeModal(newYearModal); });
+  [newYearModal, infoModal, settingsModal, themesModal, gameModal, editItemModal].forEach(function(modal){
     if (!modal) return;
     modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(modal); });
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') {
-      if (editItemModal && editItemModal.classList.contains('open')) closeModal(editItemModal);
+      if (newYearModal && newYearModal.classList.contains('open')) closeModal(newYearModal);
+      else if (editItemModal && editItemModal.classList.contains('open')) closeModal(editItemModal);
       else if (gameModal && gameModal.classList.contains('open')) closeModal(gameModal);
       else if (themesModal && themesModal.classList.contains('open')) closeModal(themesModal);
       else if (settingsModal && settingsModal.classList.contains('open')) closeModal(settingsModal);
