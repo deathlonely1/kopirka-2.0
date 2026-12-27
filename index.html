@@ -549,7 +549,9 @@ select.field option{background:var(--bg);color:var(--text)}
 .notes-layer{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;transition:opacity .2s ease}
 body.modal-open .notes-layer{opacity:0;pointer-events:none}
 .note-window{
-  position:absolute;width:280px;max-width:calc(100vw - 32px);
+  position:absolute;width:280px;max-width:calc(100vw - 16px);
+  min-width:220px;min-height:140px;max-height:calc(100vh - 16px);
+  box-sizing:border-box;overflow:visible;
   background:var(--modal-bg);border-radius:16px;
   border:1px solid var(--card-border);
   box-shadow:0 18px 50px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.08);
@@ -558,6 +560,30 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
   pointer-events:auto;display:flex;flex-direction:column;user-select:none;
   animation:noteIn .28s cubic-bezier(.2,.9,.3,1.15);
 }
+.note-window.resized{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+.note-window.resized .note-body{
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
+  max-height:none;overflow:auto;
+}
+/* The note text and editor both occupy the full body area after resizing. */
+.note-window.resized .note-view{flex:1 1 auto;min-height:18px;overflow:auto}
+.note-window.resized.editing .note-body{flex:1 1 0;overflow:hidden}
+.note-window.resized.editing .note-edit{
+  display:block;flex:1 1 auto;width:100%;height:auto !important;
+  min-height:0;max-height:none;box-sizing:border-box;overflow:auto;
+}
+.note-window.resized .note-edit{max-height:none;min-height:64px;box-sizing:border-box}
+.note-resize-handle{position:absolute;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}
+.note-resize-handle.n,.note-resize-handle.s{left:10px;right:10px;height:9px;cursor:ns-resize}
+.note-resize-handle.n{top:-4px}.note-resize-handle.s{bottom:-4px}
+.note-resize-handle.e,.note-resize-handle.w{top:10px;bottom:10px;width:9px;cursor:ew-resize}
+.note-resize-handle.e{right:-4px}.note-resize-handle.w{left:-4px}
+.note-resize-handle.ne,.note-resize-handle.nw,.note-resize-handle.se,.note-resize-handle.sw{width:13px;height:13px}
+.note-resize-handle.ne{right:-5px;top:-5px;cursor:nesw-resize}
+.note-resize-handle.nw{left:-5px;top:-5px;cursor:nwse-resize}
+.note-resize-handle.se{right:-5px;bottom:-5px;cursor:nwse-resize}
+.note-resize-handle.sw{left:-5px;bottom:-5px;cursor:nesw-resize}
+.note-resize-handle:hover{background:color-mix(in srgb,var(--accent) 28%,transparent);border-radius:8px}
 @keyframes noteIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .note-window.dragging{transition:none;box-shadow:0 24px 60px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.12)}
 .note-window::before{
@@ -590,7 +616,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
 .note-action-btn.save{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
 .note-action-btn.save:hover{filter:brightness(1.08)}
 .note-action-btn:active{transform:scale(.9)}
-.note-body{padding:12px 14px 14px 16px;max-height:300px;overflow-y:auto}
+.note-body{padding:12px 14px 14px 16px;max-height:300px;overflow-y:auto;min-height:0;box-sizing:border-box}
 .note-view{
   font-size:13.5px;line-height:1.5;color:var(--text);
   white-space:pre-wrap;word-break:break-word;min-height:18px;
@@ -600,7 +626,7 @@ body.modal-open .notes-layer{opacity:0;pointer-events:none}
 .note-edit{
   width:100%;font-family:inherit;font-size:13.5px;line-height:1.5;
   color:var(--text);background:var(--field);border:none;border-radius:10px;
-  padding:10px 12px;outline:none;resize:none;
+  padding:10px 12px;outline:none;resize:none;box-sizing:border-box;
   min-height:80px;max-height:240px;display:none;user-select:text;
 }
 .note-edit:focus{box-shadow:0 0 0 3px var(--ring)}
@@ -1186,7 +1212,7 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 
   var ITEMS_KEY = 'kopirka2.items';             // [{id, name, text, pinned, categoryId}]
   var CATS_KEY  = 'kopirka2.categories';        // [{id, name}]
-  var NOTES_KEY = 'kopirka2.notes';             // [{id, text, createdAt, x, y, z}]
+  var NOTES_KEY = 'kopirka2.notes';             // [{id, text, createdAt, x, y, z, width?, height?}]
   var GAME_KEY  = 'kopirka2.game';              // {score, totalClicks, upgrades, purchasedThemes, activeTheme}
   var THEME_KEY = 'kopirka2.theme';             // 'light' | 'dark'
   var COMPOSER_KEY = 'kopirka2.composerCollapsed'; // '0' | '1'
@@ -1385,7 +1411,9 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
           createdAt: n.createdAt || Date.now(),
           x: typeof n.x === 'number' ? n.x : undefined,
           y: typeof n.y === 'number' ? n.y : undefined,
-          z: typeof n.z === 'number' ? n.z : (i + 1)
+          z: typeof n.z === 'number' ? n.z : (i + 1),
+          width: typeof n.width === 'number' && isFinite(n.width) ? n.width : undefined,
+          height: typeof n.height === 'number' && isFinite(n.height) ? n.height : undefined
         };
       });
     }
@@ -2243,12 +2271,13 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
   notes.forEach(function(n){ if (n.z > topZNotes) topZNotes = n.z; });
 
   function getViewportSize() { return { w: window.innerWidth, h: window.innerHeight }; }
-  function clampNotePosition(x, y) {
+  function clampNotePosition(x, y, width, height) {
     var vp = getViewportSize();
-    var w = Math.min(280, vp.w - 32), h = 220;
+    var w = Math.min(Math.max(220, Number(width) || 280), Math.max(220, vp.w - 16));
+    var h = Math.min(Math.max(140, Number(height) || 220), Math.max(140, vp.h - 16));
     return {
       x: Math.max(8, Math.min(Math.round(x), Math.max(8, vp.w - w - 8))),
-      y: Math.max(60, Math.min(Math.round(y), Math.max(60, vp.h - h - 8)))
+      y: Math.max(8, Math.min(Math.round(y), Math.max(8, vp.h - h - 8)))
     };
   }
   function defaultNotePosition(index) {
@@ -2262,6 +2291,14 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     el.dataset.id = note.id;
     el.style.left = note.x + 'px';
     el.style.top = note.y + 'px';
+    if (typeof note.width === 'number' && note.width > 0) {
+      el.style.width = note.width + 'px';
+      el.classList.add('resized');
+    }
+    if (typeof note.height === 'number' && note.height > 0) {
+      el.style.height = note.height + 'px';
+      el.classList.add('resized');
+    }
     el.style.zIndex = String(note.z);
     var header = document.createElement('div');
     header.className = 'note-header';
@@ -2278,6 +2315,13 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     body.appendChild(editEl);
     el.appendChild(header);
     el.appendChild(body);
+    ['n','e','s','w','ne','nw','se','sw'].forEach(function(dir){
+      var handle = document.createElement('div');
+      handle.className = 'note-resize-handle ' + dir;
+      handle.setAttribute('aria-hidden','true');
+      handle.addEventListener('pointerdown', function(e){ startNoteResize(e, note, el, dir); });
+      el.appendChild(handle);
+    });
     function setButtons(mode) {
       actionsEl.innerHTML = '';
       if (mode === 'edit') {
@@ -2337,7 +2381,7 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     try { el.setPointerCapture(e.pointerId); } catch(err) {}
     function onMove(ev) {
       if (ev.pointerId !== e.pointerId) return;
-      var p = clampNotePosition(origX + ev.clientX - startX, origY + ev.clientY - startY);
+      var p = clampNotePosition(origX + ev.clientX - startX, origY + ev.clientY - startY, rect.width, rect.height);
       el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
     }
     function onEnd(ev) {
@@ -2355,6 +2399,63 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
     el.addEventListener('pointerup', onEnd);
     el.addEventListener('pointercancel', onEnd);
   }
+  function startNoteResize(e, note, el, dir) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var rect = el.getBoundingClientRect();
+    var startX = e.clientX, startY = e.clientY;
+    var left = rect.left, top = rect.top, width = rect.width, height = rect.height;
+    var vp = getViewportSize();
+    var minW = Math.min(220, Math.max(160, vp.w - 16));
+    var minH = Math.min(140, Math.max(110, vp.h - 16));
+    topZNotes++;
+    note.z = topZNotes;
+    el.style.zIndex = String(topZNotes);
+    el.classList.add('resized','dragging');
+    var handle = e.currentTarget;
+    try { handle.setPointerCapture(e.pointerId); } catch(err) {}
+
+    function onMove(ev) {
+      if (ev.pointerId !== e.pointerId) return;
+      var dx = ev.clientX - startX, dy = ev.clientY - startY;
+      var nextLeft = left, nextTop = top, nextW = width, nextH = height;
+      if (dir.indexOf('e') !== -1) nextW = Math.min(Math.max(minW, width + dx), vp.w - left - 8);
+      if (dir.indexOf('s') !== -1) nextH = Math.min(Math.max(minH, height + dy), vp.h - top - 8);
+      if (dir.indexOf('w') !== -1) {
+        nextW = Math.min(Math.max(minW, width - dx), left + width - 8);
+        nextLeft = left + width - nextW;
+      }
+      if (dir.indexOf('n') !== -1) {
+        nextH = Math.min(Math.max(minH, height - dy), top + height - 8);
+        nextTop = top + height - nextH;
+      }
+      nextW = Math.max(minW, nextW);
+      nextH = Math.max(minH, nextH);
+      el.style.left = Math.round(nextLeft) + 'px';
+      el.style.top = Math.round(nextTop) + 'px';
+      el.style.width = Math.round(nextW) + 'px';
+      el.style.height = Math.round(nextH) + 'px';
+    }
+    function onEnd(ev) {
+      if (ev.pointerId !== e.pointerId) return;
+      el.classList.remove('dragging');
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onEnd);
+      handle.removeEventListener('pointercancel', onEnd);
+      try { handle.releasePointerCapture(e.pointerId); } catch(err) {}
+      note.x = parseInt(el.style.left, 10) || 8;
+      note.y = parseInt(el.style.top, 10) || 8;
+      note.width = Math.round(el.getBoundingClientRect().width);
+      note.height = Math.round(el.getBoundingClientRect().height);
+      saveNotes();
+    }
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onEnd);
+    handle.addEventListener('pointercancel', onEnd);
+    saveNotes();
+  }
+
   function enterEdit(note, el) {
     editingNoteId = note.id;
     el.classList.add('editing');
@@ -2455,7 +2556,8 @@ footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
         notesLayer.querySelectorAll('.note-window').forEach(function(el) {
           var note = notes.find(function(n){ return n.id === el.dataset.id; });
           if (!note) return;
-          var p = clampNotePosition(note.x, note.y);
+          var rect = el.getBoundingClientRect();
+          var p = clampNotePosition(note.x, note.y, rect.width, rect.height);
           note.x = p.x; note.y = p.y;
           el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
         });
